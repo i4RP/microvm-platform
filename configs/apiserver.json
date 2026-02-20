@@ -1,0 +1,33 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8080
+  },
+  "firecracker": {
+    "binary_path": "/usr/local/bin/firecracker",
+    "jailer_path": "/usr/local/bin/jailer",
+    "kernel_path": "/var/lib/microvm/kernels/vmlinux",
+    "socket_dir": "/tmp/microvm/sockets",
+    "use_jailer": true,
+    "chroot_base": "/srv/jailer",
+    "log_level": "Warning"
+  },
+  "network": {
+    "bridge_name": "microvm0",
+    "subnet_cidr": "10.0.0.0/24",
+    "gateway_ip": "10.0.0.1",
+    "dns_servers": ["8.8.8.8", "8.8.4.4"],
+    "enable_ipv4_forward": true,
+    "cni_config_dir": "/etc/cni/conf.d",
+    "cni_bin_dir": "/opt/cni/bin"
+  },
+  "storage": {
+    "images_dir": "/var/lib/microvm/images",
+    "overlay_dir": "/var/lib/microvm/overlays"
+  },
+  "node": {
+    "max_vms": 100,
+    "heartbeat_period": 10000000000
+  },
+  "log_level": "info"
+}
